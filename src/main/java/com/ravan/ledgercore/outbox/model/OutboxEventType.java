@@ -1,0 +1,10 @@
+package com.ravan.ledgercore.outbox.model;
+
+public enum OutboxEventType {
+    TRANSACTION_POSTED,
+    TRANSACTION_REVERSED,
+    ACCOUNT_FROZEN,
+    ACCOUNT_CLOSED,
+    RECONCILIATION_COMPLETED,
+    RECONCILIATION_DISCREPANCY_FOUND
+}
