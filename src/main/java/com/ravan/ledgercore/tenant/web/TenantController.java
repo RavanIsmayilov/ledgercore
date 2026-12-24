@@ -2,6 +2,7 @@ package com.ravan.ledgercore.tenant.web;
 
 import com.ravan.ledgercore.tenant.dto.CreateTenantRequest;
 import com.ravan.ledgercore.tenant.dto.TenantResponse;
+import com.ravan.ledgercore.tenant.dto.WorkspaceResponse;
 import com.ravan.ledgercore.tenant.mapper.TenantMapper;
 import com.ravan.ledgercore.tenant.model.Tenant;
 import com.ravan.ledgercore.tenant.service.TenantService;
@@ -10,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -29,6 +31,11 @@ public class TenantController {
     public TenantResponse create(@Valid @RequestBody CreateTenantRequest request) {
         Tenant tenant = tenantService.create(request.name(), request.slug(), request.baseCurrency());
         return tenantMapper.toResponse(tenant);
+    }
+
+    @GetMapping
+    public List<WorkspaceResponse> listMine() {
+        return tenantService.listMine();
     }
 
     @GetMapping("/{tenantId}")

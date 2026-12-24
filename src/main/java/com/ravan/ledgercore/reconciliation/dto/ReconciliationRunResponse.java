@@ -16,6 +16,8 @@ public record ReconciliationRunResponse(
         BigDecimal expectedTotal,
         BigDecimal actualTotal,
         BigDecimal difference,
+        int accountsChecked,
+        int discrepancyCount,
         Instant startedAt,
         Instant completedAt
 ) {

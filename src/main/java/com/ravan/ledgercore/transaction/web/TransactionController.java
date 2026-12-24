@@ -5,16 +5,17 @@ import com.ravan.ledgercore.common.web.PageResponse;
 import com.ravan.ledgercore.transaction.dto.PostTransactionRequest;
 import com.ravan.ledgercore.transaction.dto.ReverseTransactionRequest;
 import com.ravan.ledgercore.transaction.dto.TransactionResponse;
-import com.ravan.ledgercore.transaction.model.TransactionStatus;
+import com.ravan.ledgercore.transaction.repository.TransactionFilter;
 import com.ravan.ledgercore.transaction.service.ReversalService;
 import com.ravan.ledgercore.transaction.service.TransactionService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Instant;
 import java.util.UUID;
 
 @RestController
@@ -56,14 +57,10 @@ public class TransactionController {
 
     @GetMapping
     @PreAuthorize("@tenantSecurity.isMember(#tenantId)")
-    public PageResponse<TransactionResponse> search(@PathVariable UUID tenantId,
-                                                      @RequestParam(required = false) TransactionStatus status,
-                                                      @RequestParam(required = false) UUID accountId,
-                                                      @RequestParam(required = false) String reference,
-                                                      @RequestParam(required = false) Instant from,
-                                                      @RequestParam(required = false) Instant to,
-                                                      Pageable pageable) {
-        return PageResponse.from(transactionService.search(tenantId, status, accountId, reference, from, to, pageable));
+    public PageResponse<TransactionResponse> search(
+            @PathVariable UUID tenantId, TransactionFilter filter,
+            @PageableDefault(size = 20, sort = "effectiveAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return PageResponse.from(transactionService.search(tenantId, filter, pageable));
     }
 
     private void requireIdempotencyKey(String key) {

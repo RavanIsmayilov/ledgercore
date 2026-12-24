@@ -8,8 +8,11 @@ import com.ravan.ledgercore.reporting.dto.TrialBalanceRow;
 import com.ravan.ledgercore.reporting.service.ReportingService;
 import com.ravan.ledgercore.transaction.dto.TransactionResponse;
 import com.ravan.ledgercore.transaction.model.TransactionStatus;
+import com.ravan.ledgercore.transaction.repository.TransactionFilter;
 import com.ravan.ledgercore.transaction.service.TransactionService;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -53,12 +56,16 @@ public class ReportingController {
     }
 
     @GetMapping("/failed-transactions")
-    public PageResponse<TransactionResponse> failedTransactions(@PathVariable UUID tenantId, Pageable pageable) {
-        return PageResponse.from(transactionService.search(tenantId, TransactionStatus.FAILED, null, null, null, null, pageable));
+    public PageResponse<TransactionResponse> failedTransactions(
+            @PathVariable UUID tenantId,
+            @PageableDefault(size = 20, sort = "effectiveAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return PageResponse.from(transactionService.search(tenantId, TransactionFilter.ofStatus(TransactionStatus.FAILED), pageable));
     }
 
     @GetMapping("/reversed-transactions")
-    public PageResponse<TransactionResponse> reversedTransactions(@PathVariable UUID tenantId, Pageable pageable) {
-        return PageResponse.from(transactionService.search(tenantId, TransactionStatus.REVERSED, null, null, null, null, pageable));
+    public PageResponse<TransactionResponse> reversedTransactions(
+            @PathVariable UUID tenantId,
+            @PageableDefault(size = 20, sort = "effectiveAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return PageResponse.from(transactionService.search(tenantId, TransactionFilter.ofStatus(TransactionStatus.REVERSED), pageable));
     }
 }

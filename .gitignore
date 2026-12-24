@@ -10,3 +10,9 @@ target/
 *.log
 HELP.md
 .mvn/wrapper/maven-wrapper.jar
+node_modules/
+test-results/
+playwright-report/
+/frontend/dist/
+/frontend/.tanstack/
+/src/main/resources/static/
