@@ -92,7 +92,8 @@ public class TransactionService {
         JournalTransaction transaction = result.transaction();
 
         auditService.record(tenantId, actorId, "TRANSACTION_POSTED", "TRANSACTION", transaction.getId(),
-                Map.of("reference", transaction.getReference(), "entryCount", result.entries().size()));
+                Map.of("reference", transaction.getReference(), "description", request.description(),
+                        "entryCount", result.entries().size()));
         outboxService.append("TRANSACTION", transaction.getId(), tenantId, OutboxEventType.TRANSACTION_POSTED,
                 Map.of("transactionId", transaction.getId().toString(), "reference", transaction.getReference()));
 

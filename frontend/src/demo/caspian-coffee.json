@@ -1,0 +1,870 @@
+{
+  "company": {
+    "name": "Caspian Coffee",
+    "baseCurrency": "USD"
+  },
+  "accounts": [
+    {
+      "name": "Bank",
+      "type": "ASSET"
+    },
+    {
+      "name": "Inventory",
+      "type": "ASSET"
+    },
+    {
+      "name": "Sales",
+      "type": "REVENUE"
+    },
+    {
+      "name": "Owner's capital",
+      "type": "EQUITY"
+    },
+    {
+      "name": "Suppliers",
+      "type": "LIABILITY"
+    },
+    {
+      "name": "VAT payable",
+      "type": "LIABILITY"
+    },
+    {
+      "name": "Cost of goods",
+      "type": "EXPENSE"
+    },
+    {
+      "name": "Rent",
+      "type": "EXPENSE"
+    },
+    {
+      "name": "Card fees",
+      "type": "EXPENSE"
+    }
+  ],
+  "transactions": [
+    {
+      "minutesAgo": 132480,
+      "description": "Opening capital",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "15000.00"
+        },
+        {
+          "account": "Owner's capital",
+          "side": "CREDIT",
+          "amount": "15000.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 129480,
+      "description": "Arabica from Santos",
+      "entries": [
+        {
+          "account": "Inventory",
+          "side": "DEBIT",
+          "amount": "6080.00"
+        },
+        {
+          "account": "Suppliers",
+          "side": "CREDIT",
+          "amount": "6080.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 126420,
+      "description": "Card sales, week 1",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "5766.97"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "113.03"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "4900.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "980.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 126385,
+      "description": "Coffee sold, week 1",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1590.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1590.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 116340,
+      "description": "Card sales, week 2",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "5203.34"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "136.66"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "4450.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "890.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 116305,
+      "description": "Coffee sold, week 2",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1560.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1560.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 115140,
+      "description": "Supplier invoice 2107",
+      "entries": [
+        {
+          "account": "Suppliers",
+          "side": "DEBIT",
+          "amount": "6477.50"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "6477.50"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 109320,
+      "description": "Robusta from Hanoi",
+      "entries": [
+        {
+          "account": "Inventory",
+          "side": "DEBIT",
+          "amount": "5820.00"
+        },
+        {
+          "account": "Suppliers",
+          "side": "CREDIT",
+          "amount": "5820.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 107800,
+      "description": "Shop rent, first month",
+      "entries": [
+        {
+          "account": "Rent",
+          "side": "DEBIT",
+          "amount": "2000.00"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "2000.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 106260,
+      "description": "Card sales, week 3",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "6864.63"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "95.37"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "5800.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "1160.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 106225,
+      "description": "Coffee sold, week 3",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1750.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1750.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 96180,
+      "description": "Card sales, week 4",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "4998.79"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "101.21"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "4250.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "850.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 96145,
+      "description": "Coffee sold, week 4",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "2240.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "2240.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 94980,
+      "description": "Supplier invoice 2116",
+      "entries": [
+        {
+          "account": "Suppliers",
+          "side": "DEBIT",
+          "amount": "6208.21"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "6208.21"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 89160,
+      "description": "Beans from Addis Ababa",
+      "entries": [
+        {
+          "account": "Inventory",
+          "side": "DEBIT",
+          "amount": "5460.00"
+        },
+        {
+          "account": "Suppliers",
+          "side": "CREDIT",
+          "amount": "5460.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 86100,
+      "description": "Card sales, week 5",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "6475.05"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "124.95"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "5500.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "1100.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 86065,
+      "description": "Coffee sold, week 5",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1620.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1620.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 76020,
+      "description": "Card sales, week 6",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "5856.24"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "143.76"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "5000.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "1000.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 75985,
+      "description": "Coffee sold, week 6",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "2010.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "2010.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 74820,
+      "description": "Supplier invoice 2125",
+      "entries": [
+        {
+          "account": "Suppliers",
+          "side": "DEBIT",
+          "amount": "4923.94"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "4923.94"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 69000,
+      "description": "Decaf from Bogotá",
+      "entries": [
+        {
+          "account": "Inventory",
+          "side": "DEBIT",
+          "amount": "5380.00"
+        },
+        {
+          "account": "Suppliers",
+          "side": "CREDIT",
+          "amount": "5380.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 65940,
+      "description": "Card sales, week 7",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "4918.00"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "122.00"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "4200.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "840.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 65905,
+      "description": "Coffee sold, week 7",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "2070.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "2070.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 64600,
+      "description": "Shop rent, second month",
+      "entries": [
+        {
+          "account": "Rent",
+          "side": "DEBIT",
+          "amount": "2000.00"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "2000.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 55860,
+      "description": "Card sales, week 8",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "6368.60"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "111.40"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "5400.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "1080.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 55825,
+      "description": "Coffee sold, week 8",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1810.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1810.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 54660,
+      "description": "Supplier invoice 2134",
+      "entries": [
+        {
+          "account": "Suppliers",
+          "side": "DEBIT",
+          "amount": "5856.52"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "5856.52"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 48840,
+      "description": "Arabica from Santos, second lot",
+      "entries": [
+        {
+          "account": "Inventory",
+          "side": "DEBIT",
+          "amount": "5060.00"
+        },
+        {
+          "account": "Suppliers",
+          "side": "CREDIT",
+          "amount": "5060.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 45780,
+      "description": "Card sales, week 9",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "4834.56"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "145.44"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "4150.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "830.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 45745,
+      "description": "Coffee sold, week 9",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1980.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1980.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 35700,
+      "description": "Card sales, week 10",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "6149.16"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "90.84"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "5200.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "1040.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 35665,
+      "description": "Coffee sold, week 10",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1510.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1510.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 34500,
+      "description": "Supplier invoice 2143",
+      "entries": [
+        {
+          "account": "Suppliers",
+          "side": "DEBIT",
+          "amount": "5717.53"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "5717.53"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 28680,
+      "description": "Paper cups and lids",
+      "entries": [
+        {
+          "account": "Inventory",
+          "side": "DEBIT",
+          "amount": "5040.00"
+        },
+        {
+          "account": "Suppliers",
+          "side": "CREDIT",
+          "amount": "5040.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 25620,
+      "description": "Card sales, week 11",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "4901.48"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "138.52"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "4200.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "840.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 25585,
+      "description": "Coffee sold, week 11",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1510.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1510.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 21410,
+      "description": "Shop rent, third month",
+      "entries": [
+        {
+          "account": "Rent",
+          "side": "DEBIT",
+          "amount": "2000.00"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "2000.00"
+        }
+      ],
+      "reversedBecause": "Entered twice"
+    },
+    {
+      "minutesAgo": 21400,
+      "description": "Shop rent, third month",
+      "entries": [
+        {
+          "account": "Rent",
+          "side": "DEBIT",
+          "amount": "2000.00"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "2000.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 15540,
+      "description": "Card sales, week 12",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "4970.88"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "105.12"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "4230.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "846.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 15505,
+      "description": "Coffee sold, week 12",
+      "entries": [
+        {
+          "account": "Cost of goods",
+          "side": "DEBIT",
+          "amount": "1650.00"
+        },
+        {
+          "account": "Inventory",
+          "side": "CREDIT",
+          "amount": "1650.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 260,
+      "description": "Refund of order 1031",
+      "entries": [
+        {
+          "account": "Sales",
+          "side": "DEBIT",
+          "amount": "80.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "DEBIT",
+          "amount": "16.00"
+        },
+        {
+          "account": "Bank",
+          "side": "CREDIT",
+          "amount": "96.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 170,
+      "description": "Beans from Quba",
+      "entries": [
+        {
+          "account": "Inventory",
+          "side": "DEBIT",
+          "amount": "860.00"
+        },
+        {
+          "account": "Suppliers",
+          "side": "CREDIT",
+          "amount": "860.00"
+        }
+      ]
+    },
+    {
+      "minutesAgo": 25,
+      "description": "Order 1042, paid by card",
+      "entries": [
+        {
+          "account": "Bank",
+          "side": "DEBIT",
+          "amount": "1182.00"
+        },
+        {
+          "account": "Card fees",
+          "side": "DEBIT",
+          "amount": "18.00"
+        },
+        {
+          "account": "Sales",
+          "side": "CREDIT",
+          "amount": "1000.00"
+        },
+        {
+          "account": "VAT payable",
+          "side": "CREDIT",
+          "amount": "200.00"
+        }
+      ]
+    }
+  ]
+}

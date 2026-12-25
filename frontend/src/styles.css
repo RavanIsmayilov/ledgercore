@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #e8ebe6;
+  --color-card: #ffffff;
+  --color-wash: #f3f5f1;
+  --color-rule: #dfe3dc;
+  --color-edge: #868685;
+  --color-muted: #5f625f;
+  --color-body: #454745;
+  --color-ink: #0e0f0c;
+
+  --color-lime: #9fe870;
+  --color-lime-light: #cdffad;
+  --color-lime-mist: #e2f6d5;
+  --color-forest: #163300;
+  --color-alarm: #a8200d;
+  --color-alarm-mist: #fde4df;
+
+  --radius-control: 12px;
+  --radius-card: 24px;
+
+  --shadow-popup: 0 16px 40px rgb(14 15 12 / 0.18);
+
+  --animate-waiting: waiting 1.4s ease-in-out infinite;
+
+  @keyframes waiting {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+@utility headline {
+  font-family: var(--font-display);
+  font-stretch: 88%;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
+}
+
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  html {
+    scrollbar-color: var(--color-edge) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base text-ink tabular-nums antialiased;
+    font-synthesis: none;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

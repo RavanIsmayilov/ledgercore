@@ -1,0 +1,9 @@
+target
+.git
+.github
+docs
+frontend/node_modules
+frontend/test-results
+frontend/.tanstack
+frontend/dist
+src/main/resources/static
