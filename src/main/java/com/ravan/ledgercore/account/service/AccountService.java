@@ -67,6 +67,18 @@ public class AccountService {
         return account;
     }
 
+    public LedgerAccount unfreeze(UUID tenantId, UUID accountId) {
+        LedgerAccount account = getByIdForTenant(tenantId, accountId);
+        if (account.getStatus() != AccountStatus.FROZEN) {
+            throw new UnprocessableException("Only a frozen account can be unfrozen");
+        }
+        account.setStatus(AccountStatus.ACTIVE);
+        auditService.record(tenantId, CurrentUser.userId(), "ACCOUNT_UNFROZEN", "ACCOUNT", account.getId(), Map.of());
+        outboxService.append("ACCOUNT", account.getId(), tenantId, OutboxEventType.ACCOUNT_UNFROZEN,
+                Map.of("accountId", account.getId().toString(), "code", account.getCode()));
+        return account;
+    }
+
     public LedgerAccount close(UUID tenantId, UUID accountId) {
         LedgerAccount account = getByIdForTenant(tenantId, accountId);
         if (account.getCurrentDebit().compareTo(account.getCurrentCredit()) != 0) {

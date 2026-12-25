@@ -4,17 +4,25 @@ import com.ravan.ledgercore.idempotency.service.IdempotentReplayException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.ServletRequestBindingException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.net.URI;
 import java.util.LinkedHashMap;
@@ -70,6 +78,23 @@ public class GlobalExceptionHandler {
         ProblemDetail problem = build(HttpStatus.CONFLICT, "DATA_INTEGRITY_VIOLATION",
                 "The request conflicts with existing data", request);
         return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
+            PropertyReferenceException.class})
+    public ResponseEntity<ProblemDetail> handleMalformed(Exception ex, HttpServletRequest request) {
+        log.debug("Malformed request on {} {}", request.getMethod(), request.getRequestURI(), ex);
+        return ResponseEntity.badRequest().body(build(HttpStatus.BAD_REQUEST, "MALFORMED_REQUEST",
+                "The request contains a value that cannot be read", request));
+    }
+
+    @ExceptionHandler({ServletRequestBindingException.class, HttpRequestMethodNotSupportedException.class,
+            HttpMediaTypeNotSupportedException.class, NoResourceFoundException.class})
+    public ResponseEntity<ProblemDetail> handleRejectedRequest(Exception ex, HttpServletRequest request) {
+        ErrorResponse error = (ErrorResponse) ex;
+        HttpStatus status = HttpStatus.valueOf(error.getStatusCode().value());
+        return ResponseEntity.status(status).headers(error.getHeaders())
+                .body(build(status, status.name(), error.getBody().getDetail(), request));
     }
 
     @ExceptionHandler(Exception.class)

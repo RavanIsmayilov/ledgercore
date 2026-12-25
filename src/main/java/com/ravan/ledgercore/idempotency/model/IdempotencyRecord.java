@@ -1,11 +1,11 @@
 package com.ravan.ledgercore.idempotency.model;
 
-import io.hypersistence.utils.hibernate.type.json.JsonType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.util.Map;
@@ -39,7 +39,7 @@ public class IdempotencyRecord {
     @Column(nullable = false, length = 20)
     private IdempotencyStatus status = IdempotencyStatus.IN_PROGRESS;
 
-    @Type(JsonType.class)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "response_body", columnDefinition = "jsonb")
     private Map<String, Object> responseBody;
 

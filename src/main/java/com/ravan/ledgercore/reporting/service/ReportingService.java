@@ -1,6 +1,6 @@
 package com.ravan.ledgercore.reporting.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.ravan.ledgercore.account.model.LedgerAccount;
 import com.ravan.ledgercore.account.repository.AccountRepository;
 import com.ravan.ledgercore.ledger.model.JournalEntry;

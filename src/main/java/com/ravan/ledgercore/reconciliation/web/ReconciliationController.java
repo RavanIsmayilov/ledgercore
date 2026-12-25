@@ -9,6 +9,8 @@ import com.ravan.ledgercore.reconciliation.model.ReconciliationRun;
 import com.ravan.ledgercore.reconciliation.service.ReconciliationService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -40,7 +42,9 @@ public class ReconciliationController {
 
     @GetMapping
     @PreAuthorize("@tenantSecurity.hasRole(#tenantId, 'OWNER', 'ADMIN', 'AUDITOR')")
-    public PageResponse<ReconciliationRunResponse> history(@PathVariable UUID tenantId, Pageable pageable) {
+    public PageResponse<ReconciliationRunResponse> history(
+            @PathVariable UUID tenantId,
+            @PageableDefault(size = 20, sort = "startedAt", direction = Sort.Direction.DESC) Pageable pageable) {
         return PageResponse.from(reconciliationService.history(tenantId, pageable).map(this::toResponse));
     }
 
@@ -60,7 +64,7 @@ public class ReconciliationController {
     private ReconciliationRunResponse toResponse(ReconciliationRun run) {
         return new ReconciliationRunResponse(run.getId(), run.getTenantId(), run.getPeriodStart(), run.getPeriodEnd(),
                 run.getStatus(), run.getExpectedTotal(), run.getActualTotal(), run.getDifference(),
-                run.getStartedAt(), run.getCompletedAt());
+                run.getAccountsChecked(), run.getDiscrepancyCount(), run.getStartedAt(), run.getCompletedAt());
     }
 
     private DiscrepancyResponse toResponse(ReconciliationDiscrepancy discrepancy) {

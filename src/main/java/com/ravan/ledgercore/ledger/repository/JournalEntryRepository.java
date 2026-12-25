@@ -10,12 +10,15 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
 public interface JournalEntryRepository extends JpaRepository<JournalEntry, UUID> {
 
     List<JournalEntry> findByTransactionId(UUID transactionId);
+
+    List<JournalEntry> findByTransactionIdIn(Collection<UUID> transactionIds);
 
     Page<JournalEntry> findByAccountIdOrderByCreatedAtDesc(UUID accountId, Pageable pageable);
 

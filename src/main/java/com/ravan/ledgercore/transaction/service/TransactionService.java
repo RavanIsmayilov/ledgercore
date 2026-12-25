@@ -1,7 +1,7 @@
 package com.ravan.ledgercore.transaction.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.ravan.ledgercore.audit.service.AuditService;
 import com.ravan.ledgercore.common.exception.NotFoundException;
 import com.ravan.ledgercore.common.security.CurrentUser;
@@ -17,8 +17,8 @@ import com.ravan.ledgercore.transaction.dto.PostTransactionRequest;
 import com.ravan.ledgercore.transaction.dto.TransactionResponse;
 import com.ravan.ledgercore.transaction.mapper.TransactionMapper;
 import com.ravan.ledgercore.transaction.model.JournalTransaction;
-import com.ravan.ledgercore.transaction.model.TransactionStatus;
 import com.ravan.ledgercore.transaction.repository.JournalTransactionRepository;
+import com.ravan.ledgercore.transaction.repository.TransactionFilter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import org.springframework.data.domain.Page;
@@ -32,6 +32,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class TransactionService {
@@ -91,7 +92,8 @@ public class TransactionService {
         JournalTransaction transaction = result.transaction();
 
         auditService.record(tenantId, actorId, "TRANSACTION_POSTED", "TRANSACTION", transaction.getId(),
-                Map.of("reference", transaction.getReference(), "entryCount", result.entries().size()));
+                Map.of("reference", transaction.getReference(), "description", request.description(),
+                        "entryCount", result.entries().size()));
         outboxService.append("TRANSACTION", transaction.getId(), tenantId, OutboxEventType.TRANSACTION_POSTED,
                 Map.of("transactionId", transaction.getId().toString(), "reference", transaction.getReference()));
 
@@ -109,10 +111,13 @@ public class TransactionService {
     }
 
     @Transactional(readOnly = true)
-    public Page<TransactionResponse> search(UUID tenantId, TransactionStatus status, UUID accountId, String reference,
-                                             Instant from, Instant to, Pageable pageable) {
-        Page<JournalTransaction> page = transactionRepository.search(tenantId, status, accountId, reference, from, to, pageable);
-        return page.map(t -> transactionMapper.toResponse(t, entryRepository.findByTransactionId(t.getId())));
+    public Page<TransactionResponse> search(UUID tenantId, TransactionFilter filter, Pageable pageable) {
+        Page<JournalTransaction> page = transactionRepository.findAll(filter.within(tenantId), pageable);
+        Map<UUID, List<JournalEntry>> entries = entryRepository
+                .findByTransactionIdIn(page.map(JournalTransaction::getId).getContent()).stream()
+                .collect(Collectors.groupingBy(JournalEntry::getTransactionId));
+        return page.map(transaction -> transactionMapper.toResponse(transaction,
+                entries.getOrDefault(transaction.getId(), List.of())));
     }
 
     private List<EntryLine> toEntryLines(List<EntryLineRequest> requests) {

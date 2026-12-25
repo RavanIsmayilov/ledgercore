@@ -2,6 +2,8 @@ package com.ravan.ledgercore.tenant.service;
 
 import com.ravan.ledgercore.audit.service.AuditService;
 import com.ravan.ledgercore.common.exception.ConflictException;
+import com.ravan.ledgercore.common.exception.ForbiddenException;
+import com.ravan.ledgercore.common.exception.NotFoundException;
 import com.ravan.ledgercore.common.security.CurrentUser;
 import com.ravan.ledgercore.common.security.Role;
 import com.ravan.ledgercore.identity.model.User;
@@ -32,8 +34,9 @@ public class MembershipService {
     }
 
     public Membership invite(UUID tenantId, String email, Role role) {
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new com.ravan.ledgercore.common.exception.NotFoundException(
+        requireOwnerToManage(tenantId, role);
+        User user = userRepository.findByEmail(email.toLowerCase())
+                .orElseThrow(() -> new NotFoundException(
                         "No registered user with email " + email));
         if (membershipRepository.existsByTenantIdAndUserId(tenantId, user.getId())) {
             throw new ConflictException("ALREADY_MEMBER", "User is already a member of this tenant");
@@ -52,12 +55,23 @@ public class MembershipService {
     public Membership updateRole(UUID tenantId, UUID membershipId, Role role) {
         Membership membership = membershipRepository.findById(membershipId)
                 .filter(m -> m.getTenantId().equals(tenantId))
-                .orElseThrow(() -> new com.ravan.ledgercore.common.exception.NotFoundException(
+                .orElseThrow(() -> new NotFoundException(
                         "Membership not found: " + membershipId));
         Role previous = membership.getRole();
+        requireOwnerToManage(tenantId, previous);
+        requireOwnerToManage(tenantId, role);
         membership.setRole(role);
         auditService.record(tenantId, CurrentUser.userId(), "MEMBER_ROLE_CHANGED", "MEMBERSHIP", membership.getId(),
                 Map.of("previousRole", previous.name(), "newRole", role.name()));
         return membership;
+    }
+
+    private void requireOwnerToManage(UUID tenantId, Role role) {
+        boolean actorIsOwner = membershipRepository.findByTenantIdAndUserId(tenantId, CurrentUser.userId())
+                .filter(membership -> membership.getRole() == Role.OWNER)
+                .isPresent();
+        if (role == Role.OWNER && !actorIsOwner) {
+            throw new ForbiddenException("Only an owner can manage owners");
+        }
     }
 }

@@ -99,6 +99,8 @@ public class ReconciliationService {
         run.setExpectedTotal(expectedTotal);
         run.setActualTotal(actualTotal);
         run.setDifference(expectedTotal.subtract(actualTotal).abs());
+        run.setAccountsChecked((int) page.getTotalElements());
+        run.setDiscrepancyCount(discrepancyCount);
         run.setStatus(ReconciliationStatus.COMPLETED);
         run.setCompletedAt(Instant.now());
 

@@ -43,6 +43,12 @@ public class ReconciliationRun {
     @Column(nullable = false, precision = 19, scale = 4)
     private BigDecimal difference = BigDecimal.ZERO;
 
+    @Column(name = "accounts_checked", nullable = false)
+    private int accountsChecked;
+
+    @Column(name = "discrepancy_count", nullable = false)
+    private int discrepancyCount;
+
     @Column(name = "started_at", nullable = false)
     private Instant startedAt = Instant.now();
 

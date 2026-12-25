@@ -54,10 +54,11 @@ public class AuthService {
     }
 
     public User register(String email, String rawPassword, String fullName) {
-        if (userRepository.existsByEmail(email)) {
+        String normalizedEmail = email.toLowerCase();
+        if (userRepository.existsByEmail(normalizedEmail)) {
             throw new ConflictException("EMAIL_TAKEN", "An account with this email already exists");
         }
-        User user = new User(email.toLowerCase(), passwordEncoder.encode(rawPassword), fullName);
+        User user = new User(normalizedEmail, passwordEncoder.encode(rawPassword), fullName);
         user = userRepository.save(user);
         auditService.record(null, user.getId(), "USER_REGISTERED", "USER", user.getId(), Map.of());
         return user;
@@ -75,6 +76,7 @@ public class AuthService {
         return issueTokenPair(user);
     }
 
+    @Transactional(noRollbackFor = ApiException.class)
     public TokenPairResponse refresh(String rawRefreshToken) {
         Claims claims;
         try {

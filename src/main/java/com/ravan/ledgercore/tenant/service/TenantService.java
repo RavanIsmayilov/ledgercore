@@ -5,6 +5,7 @@ import com.ravan.ledgercore.common.exception.ConflictException;
 import com.ravan.ledgercore.common.exception.NotFoundException;
 import com.ravan.ledgercore.common.security.CurrentUser;
 import com.ravan.ledgercore.common.security.Role;
+import com.ravan.ledgercore.tenant.dto.WorkspaceResponse;
 import com.ravan.ledgercore.tenant.model.Membership;
 import com.ravan.ledgercore.tenant.model.Tenant;
 import com.ravan.ledgercore.tenant.repository.MembershipRepository;
@@ -12,6 +13,7 @@ import com.ravan.ledgercore.tenant.repository.TenantRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -40,6 +42,11 @@ public class TenantService {
         auditService.record(tenant.getId(), actorId, "TENANT_CREATED", "TENANT", tenant.getId(),
                 Map.of("slug", slug, "name", name));
         return tenant;
+    }
+
+    @Transactional(readOnly = true)
+    public List<WorkspaceResponse> listMine() {
+        return tenantRepository.findWorkspacesOf(CurrentUser.userId());
     }
 
     @Transactional(readOnly = true)

@@ -1,6 +1,6 @@
 package com.ravan.ledgercore.idempotency.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.ravan.ledgercore.common.exception.ConflictException;
 import com.ravan.ledgercore.idempotency.model.IdempotencyRecord;
 import com.ravan.ledgercore.idempotency.model.IdempotencyStatus;
@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -77,8 +76,6 @@ public class IdempotencyService {
             String json = objectMapper.writeValueAsString(payload);
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             return HexFormat.of().formatHex(digest.digest(json.getBytes(StandardCharsets.UTF_8)));
-        } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
-            throw new UncheckedIOException(ex);
         } catch (NoSuchAlgorithmException ex) {
             throw new IllegalStateException(ex);
         }

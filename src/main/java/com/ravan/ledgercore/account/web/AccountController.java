@@ -54,6 +54,12 @@ public class AccountController {
         return accountMapper.toResponse(accountService.freeze(tenantId, accountId));
     }
 
+    @PostMapping("/{accountId}/unfreeze")
+    @PreAuthorize("@tenantSecurity.hasRole(#tenantId, 'OWNER', 'ADMIN')")
+    public AccountResponse unfreeze(@PathVariable UUID tenantId, @PathVariable UUID accountId) {
+        return accountMapper.toResponse(accountService.unfreeze(tenantId, accountId));
+    }
+
     @PostMapping("/{accountId}/close")
     @PreAuthorize("@tenantSecurity.hasRole(#tenantId, 'OWNER', 'ADMIN')")
     public AccountResponse close(@PathVariable UUID tenantId, @PathVariable UUID accountId) {
