@@ -7,6 +7,9 @@ row locking, idempotent APIs, an outbox pattern for messaging, and a reconciliat
 It does not touch real banks, payment processors, or money. Everything is local and
 educational.
 
+Try the [live demo](https://ledgercore-ten.vercel.app). It simulates the ledger in your
+browser with a sample company, so nothing is sent to a server.
+
 ![The overview: debit and credit as two columns of equal height](docs/overview.png)
 
 The two columns are the debit and the credit side of the same company. They always have the
